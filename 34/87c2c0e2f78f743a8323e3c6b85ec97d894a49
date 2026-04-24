@@ -1,0 +1,21 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.3",
+  "base_commit_sha": "3487c2c0e2f78f743a8323e3c6b85ec97d894a49",
+  "prompts": {
+    "abac482136853911": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "157c77d2-446e-4eb8-ae9c-cdbb35764336",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "odrsouza_meli",
+      "messages": [],
+      "total_additions": 8802,
+      "total_deletions": 0,
+      "accepted_lines": 8802,
+      "overriden_lines": 0
+    }
+  }
+}
