@@ -1,0 +1,70 @@
+.prose {
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.prose h2 {
+  font-size: 22px;
+  margin-top: 40px;
+  margin-bottom: 12px;
+  color: var(--fg);
+}
+.prose h2::before {
+  content: "## ";
+  color: var(--muted);
+}
+
+.prose h3 {
+  font-size: 17px;
+  margin-top: 28px;
+  margin-bottom: 8px;
+}
+.prose h3::before {
+  content: "### ";
+  color: var(--muted);
+}
+
+.prose p { margin-bottom: 14px; }
+
+.prose ul, .prose ol {
+  margin: 14px 0 14px 24px;
+}
+.prose li { margin-bottom: 6px; }
+
+.prose code {
+  background: var(--card-bg);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.prose pre {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.prose pre code {
+  background: transparent;
+  color: var(--fg);
+  padding: 0;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+  margin: 16px 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose a {
+  color: var(--accent);
+  border-bottom: 1px dashed var(--accent);
+}
+.prose a:hover { border-bottom-style: solid; text-decoration: none; }
