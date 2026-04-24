@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "inicio",
+    "experience": "experiencia",
+    "caseStudies": "case-studies",
+    "about": "sobre mí"
+  },
+  "hero": {
+    "title": "Ingeniero de Software Senior",
+    "subtitle": "Java · Spring Boot · AWS",
+    "bio1": "Más de 10 años construyendo sistemas de pago, modernizando legado y migrando infraestructura a la nube. Actualmente en MercadoPago. Trabajé en Finnet, Itaú, JáCotei y Buscapé.",
+    "bio2": "Foco en backend distribuido, performance y compliance (PCI DSS). Me gustan los problemas que involucran escala, confiabilidad y refactor de sistemas enterprise sin romper producción.",
+    "contactCta": "./contact.sh"
+  },
+  "sections": {
+    "experience": "experiencia",
+    "selectedCaseStudies": "case-studies seleccionados",
+    "allCaseStudies": "todos los case-studies"
+  },
+  "experience": {
+    "mercadoPago": {
+      "role": "Ingeniero de Software Senior",
+      "description": "Plataforma de desarrolladores. Backend Java/Spring, integraciones, observabilidad."
+    },
+    "techIC": {
+      "suffix": "— fundador",
+      "role": "Consultoría de arquitectura y desarrollo",
+      "description": "Clientes: Finnet, Seven Tech Group. Sistemas financieros escalables."
+    },
+    "finnet": {
+      "role": "Tech Lead → Senior Engineer",
+      "description": "Hubpay, Portal de Boletos, PIX. Migración on-prem → AWS. Gap analysis PCI DSS."
+    },
+    "itau": {
+      "role": "System Engineer / Development Analyst",
+      "description": "Motor de riesgo (seguridad). Monoproducto (tarjeta de crédito web)."
+    },
+    "jaCoteiBuscape": {
+      "role": "Java Developer · Perl Developer · Intern",
+      "description": "Crawlers en Java y Perl. Microservicios con Spring Cloud (Eureka, Hystrix, Zuul)."
+    }
+  },
+  "about": {
+    "heading": "sobre mí",
+    "bio": "Soy Ingeniero de Software Senior con más de 10 años de experiencia en desarrollo backend, sistemas Java enterprise y arquitecturas cloud. Mi experiencia incluye diseño, modernización y mantenimiento de sistemas a gran escala, con foco en performance, seguridad y escalabilidad.",
+    "skillsHeading": "top skills",
+    "languagesHeading": "idiomas",
+    "certificationsHeading": "certificaciones",
+    "educationHeading": "formación"
+  },
+  "footer": {
+    "resume": "curriculum.pdf"
+  },
+  "meta": {
+    "siteName": "Rodrigo Souza",
+    "siteDescription": "Ingeniero de Software Senior — Java, Spring Boot, AWS. Más de 10 años en sistemas de pago y backend distribuido."
+  }
+}

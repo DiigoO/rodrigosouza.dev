@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "home",
+    "experience": "experience",
+    "caseStudies": "case-studies",
+    "about": "about"
+  },
+  "hero": {
+    "title": "Senior Software Engineer",
+    "subtitle": "Java · Spring Boot · AWS",
+    "bio1": "10+ years building payment systems, modernizing legacy and migrating infrastructure to cloud. Currently at MercadoPago. Previously at Finnet, Itaú, JáCotei and Buscapé.",
+    "bio2": "Focus on distributed backend, performance and compliance (PCI DSS). Enjoy problems involving scale, reliability and refactoring enterprise systems without breaking production.",
+    "contactCta": "./contact.sh"
+  },
+  "sections": {
+    "experience": "experience",
+    "selectedCaseStudies": "selected case-studies",
+    "allCaseStudies": "all case-studies"
+  },
+  "experience": {
+    "mercadoPago": {
+      "role": "Senior Software Engineer",
+      "description": "Developers platform. Java/Spring backend, integrations, observability."
+    },
+    "techIC": {
+      "suffix": "— founder",
+      "role": "Architecture and development consulting",
+      "description": "Clients: Finnet, Seven Tech Group. Scalable financial systems."
+    },
+    "finnet": {
+      "role": "Tech Lead → Senior Engineer",
+      "description": "Hubpay, Boleto Portal, PIX. On-prem → AWS migration. PCI DSS gap analysis."
+    },
+    "itau": {
+      "role": "System Engineer / Development Analyst",
+      "description": "Risk engine (security). Monoproduct (credit card web)."
+    },
+    "jaCoteiBuscape": {
+      "role": "Java Developer · Perl Developer · Intern",
+      "description": "Crawlers in Java and Perl. Microservices with Spring Cloud (Eureka, Hystrix, Zuul)."
+    }
+  },
+  "about": {
+    "heading": "about",
+    "bio": "I'm a Senior Software Engineer with 10+ years of experience in backend development, Java enterprise systems, and cloud-based architectures. My background includes designing, modernizing, and maintaining large-scale systems, with strong focus on performance, security, and scalability.",
+    "skillsHeading": "top skills",
+    "languagesHeading": "languages",
+    "certificationsHeading": "certifications",
+    "educationHeading": "education"
+  },
+  "footer": {
+    "resume": "resume.pdf"
+  },
+  "meta": {
+    "siteName": "Rodrigo Souza",
+    "siteDescription": "Senior Software Engineer — Java, Spring Boot, AWS. 10+ years in payment systems and distributed backend."
+  }
+}
