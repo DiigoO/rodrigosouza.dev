@@ -1,0 +1,55 @@
+---
+import { getT } from '../i18n/t';
+import type { Locale, ExperienceEntry } from '../types';
+
+interface Props {
+  locale: Locale;
+  entry: ExperienceEntry;
+}
+const { locale, entry } = Astro.props;
+const t = getT(locale);
+---
+
+<div class="exp-item">
+  <div class="exp-date">{entry.dates}</div>
+  <div class="exp-content">
+    <h3>
+      {entry.company}
+      {entry.suffixKey && (
+        <span class="suffix">{t(entry.suffixKey)}</span>
+      )}
+    </h3>
+    <div class="role">{t(entry.roleKey)}</div>
+    <p>{t(entry.descKey)}</p>
+  </div>
+</div>
+
+<style>
+  .exp-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date { font-size: 12px; color: var(--muted); }
+  .exp-content h3 {
+    font-size: 15px;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+  .exp-content .suffix {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .exp-content .role {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .exp-content p {
+    font-size: 13px;
+    color: #bbb;
+  }
+</style>

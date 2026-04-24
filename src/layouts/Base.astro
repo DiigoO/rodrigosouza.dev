@@ -1,0 +1,54 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getT } from '../i18n/t';
+import { LOCALES, type Locale } from '../types';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** The canonical path for this page WITHIN the locale (e.g., "/about/") */
+  pathWithinLocale: string;
+}
+
+const { locale, title, description, pathWithinLocale } = Astro.props;
+const t = getT(locale);
+
+const siteName = t('meta.siteName');
+const fullTitle = title ? `${title} — ${siteName}` : siteName;
+const meta = description ?? t('meta.siteDescription');
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = `${base}/${locale}${pathWithinLocale}`;
+---
+
+<!DOCTYPE html>
+<html lang={locale}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={meta} />
+  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+
+  {LOCALES.map((loc) => (
+    <link
+      rel="alternate"
+      hreflang={loc}
+      href={`${base}/${loc}${pathWithinLocale}`}
+    />
+  ))}
+  <link rel="alternate" hreflang="x-default" href={`${base}/en${pathWithinLocale}`} />
+</head>
+<body>
+  <div class="container">
+    <Header locale={locale} currentPath={currentPath} />
+    <main>
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+---
+import Typewriter from './Typewriter.astro';
+import ContactButton from './ContactButton.astro';
+import { getT } from '../i18n/t';
+import type { Locale } from '../types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getT(locale);
+
+const tags = ['Java', 'Spring Boot', 'AWS', 'PIX', 'Microservices', 'PCI DSS', 'Kafka', 'Node.js'];
+---
+
+<section class="hero">
+  <Typewriter />
+  <h1>Rodrigo Souza</h1>
+  <p class="title">{t('hero.title')} &nbsp;·&nbsp; {t('hero.subtitle')}</p>
+  <p class="bio">{t('hero.bio1')}</p>
+  <p class="bio">{t('hero.bio2')}</p>
+
+  <div class="tags">
+    {tags.map((tag) => <span class="tag">{tag}</span>)}
+  </div>
+
+  <ContactButton email="rodrigo_p_souza@hotmail.com" label={t('hero.contactCta')} />
+</section>
+
+<style>
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .hero .title {
+    color: var(--accent);
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+  .hero .bio {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 62ch;
+    margin-bottom: 10px;
+  }
+  .hero .bio + .bio { margin-top: 10px; }
+  .hero .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    margin-bottom: 16px;
+  }
+  .hero .tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted);
+  }
+</style>

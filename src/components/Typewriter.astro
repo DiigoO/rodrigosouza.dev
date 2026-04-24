@@ -1,0 +1,76 @@
+---
+import { heroSnippets } from '../data/hero-snippets';
+---
+
+<div
+  class="typewriter-line"
+  data-snippets={JSON.stringify(heroSnippets)}
+>
+  <span class="dollar">$ </span><span id="typewriter"></span><span class="cursor"></span>
+</div>
+
+<script>
+  import { flatten, renderUpTo } from './typewriter';
+  import type { TypewriterLine } from '../types';
+
+  const container = document.querySelector<HTMLElement>('.typewriter-line');
+  const target = document.getElementById('typewriter');
+
+  if (container && target) {
+    const lines: TypewriterLine[] = JSON.parse(container.dataset.snippets || '[]');
+
+    let lineIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function tick() {
+      const tokens = lines[lineIdx];
+      const full = flatten(tokens);
+      if (!deleting) {
+        charIdx++;
+        target!.innerHTML = renderUpTo(tokens, charIdx);
+        if (charIdx >= full.length) {
+          setTimeout(() => { deleting = true; tick(); }, 1800);
+          return;
+        }
+        setTimeout(tick, 55 + Math.random() * 55);
+      } else {
+        charIdx--;
+        target!.innerHTML = renderUpTo(tokens, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          lineIdx = (lineIdx + 1) % lines.length;
+          setTimeout(tick, 350);
+          return;
+        }
+        setTimeout(tick, 28);
+      }
+    }
+
+    tick();
+  }
+</script>
+
+<style>
+  .typewriter-line {
+    color: var(--accent-green);
+    font-size: 14px;
+    margin-bottom: 20px;
+    min-height: 1.4em;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .typewriter-line .dollar { color: var(--muted); }
+  .typewriter-line :global(#typewriter .kw) { color: var(--keyword); }
+  .typewriter-line :global(#typewriter .str) { color: var(--string); }
+  .typewriter-line :global(#typewriter .mth) { color: var(--method); }
+  .typewriter-line :global(#typewriter .ann) { color: var(--annotation); }
+  .typewriter-line :global(#typewriter .pnc) { color: var(--muted); }
+
+  .cursor::after {
+    content: "▊";
+    color: var(--accent);
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink { to { opacity: 0; } }
+</style>

@@ -1,0 +1,58 @@
+---
+import { LOCALES, type Locale } from '../types';
+
+interface Props {
+  currentLocale: Locale;
+  currentPath: string;
+}
+
+const { currentLocale, currentPath } = Astro.props;
+
+function swapLocale(path: string, targetLocale: Locale): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const rel = path.startsWith(base) ? path.slice(base.length) : path;
+  const withoutLeadingSlash = rel.startsWith('/') ? rel.slice(1) : rel;
+  const parts = withoutLeadingSlash.split('/');
+  parts[0] = targetLocale;
+  return `${base}/${parts.join('/')}`;
+}
+---
+
+<div class="lang-switcher" role="group" aria-label="Language">
+  {LOCALES.map((loc) => (
+    <a
+      href={swapLocale(currentPath, loc)}
+      class:list={['lang-btn', { active: loc === currentLocale }]}
+      aria-current={loc === currentLocale ? 'true' : undefined}
+    >{loc}</a>
+  ))}
+</div>
+
+<style>
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px;
+  }
+  .lang-btn {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background 0.15s, color 0.15s;
+    text-decoration: none;
+  }
+  .lang-btn:hover { color: var(--fg); text-decoration: none; }
+  .lang-btn.active {
+    background: var(--border);
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import { getT } from '../i18n/t';
+import type { Locale } from '../types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getT(locale);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const resumeFile =
+  locale === 'en' ? 'resume.en.pdf'
+  : locale === 'pt' ? 'curriculo.pt.pdf'
+  : 'curriculum.es.pdf';
+---
+
+<footer>
+  <div>
+    <a href="mailto:rodrigo_p_souza@hotmail.com">rodrigo_p_souza@hotmail.com</a>
+  </div>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/rodrigosouzati" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/odrsouza" target="_blank" rel="noopener">github</a>
+    <a href={`${base}/${resumeFile}`} target="_blank">{t('footer.resume')}</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a {
+    color: var(--fg);
+    text-decoration: none;
+    margin-right: 12px;
+  }
+  footer a:hover { color: var(--accent); text-decoration: none; }
+  .links a:last-child { margin-right: 0; }
+</style>

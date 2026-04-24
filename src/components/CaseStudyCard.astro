@@ -1,0 +1,77 @@
+---
+import type { Locale } from '../types';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'case-studies'>;
+  href: string;
+}
+const { locale, entry, href } = Astro.props;
+const { title, summary, year, company, stack, readingMinutes } = entry.data;
+const readLabel =
+  locale === 'en' ? `~${readingMinutes} min read`
+  : locale === 'pt' ? `~${readingMinutes} min de leitura`
+  : `~${readingMinutes} min de lectura`;
+---
+
+<a href={href} class="case">
+  <div class="label-row">
+    <span>{year} · {company}</span>
+    <span>{readLabel}</span>
+  </div>
+  <h3>{title}</h3>
+  <p class="impact">→ {summary}</p>
+  <div class="stack">
+    {stack.map((chip) => <span class="stack-chip">{chip}</span>)}
+  </div>
+</a>
+
+<style>
+  .case {
+    display: block;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    background: var(--card-bg);
+    transition: border-color 0.2s;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .case:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  .case .label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .case h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .case .impact {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 12px;
+  }
+  .case .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stack-chip {
+    font-size: 10px;
+    padding: 2px 6px;
+    background: #1a1a1a;
+    color: var(--accent);
+    border-radius: 2px;
+  }
+</style>

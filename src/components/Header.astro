@@ -1,0 +1,62 @@
+---
+import LangSwitcher from './LangSwitcher.astro';
+import { getT } from '../i18n/t';
+import type { Locale } from '../types';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+const { locale, currentPath } = Astro.props;
+const t = getT(locale);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const prefix = `${base}/${locale}`;
+---
+
+<header class="nav">
+  <a href={`${prefix}/`} class="brand">~/<span>rodrigo-souza</span></a>
+  <div class="nav-right">
+    <nav>
+      <ul>
+        <li><a href={`${prefix}/`}>{t('nav.home')}</a></li>
+        <li><a href={`${prefix}/experience/`}>{t('nav.experience')}</a></li>
+        <li><a href={`${prefix}/case-studies/`}>{t('nav.caseStudies')}</a></li>
+        <li><a href={`${prefix}/about/`}>{t('nav.about')}</a></li>
+      </ul>
+    </nav>
+    <LangSwitcher currentLocale={locale} currentPath={currentPath} />
+  </div>
+</header>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .brand span { color: var(--accent); }
+  .brand:hover { text-decoration: none; }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+</style>
