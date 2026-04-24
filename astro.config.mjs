@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://odrsouza.github.io',
+  site: 'https://DiigoO.github.io',
   base: '/rodrigosouza.dev',
   output: 'static',
   trailingSlash: 'always',
