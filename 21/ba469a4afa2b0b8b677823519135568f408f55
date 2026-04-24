@@ -1,0 +1,43 @@
+src/components/ContactButton.astro
+  abac482136853911 1-39
+src/layouts/Base.astro
+  abac482136853911 1-54
+src/components/ExperienceItem.astro
+  abac482136853911 1-55
+src/components/typewriter.test.ts
+  abac482136853911 1-54
+src/components/typewriter.ts
+  abac482136853911 1-22
+src/components/LangSwitcher.astro
+  abac482136853911 1-58
+src/components/Hero.astro
+  abac482136853911 1-63
+src/components/Typewriter.astro
+  abac482136853911 1-76
+src/components/CaseStudyCard.astro
+  abac482136853911 1-77
+src/components/Header.astro
+  abac482136853911 1-62
+src/components/Footer.astro
+  abac482136853911 1-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.3",
+  "base_commit_sha": "21ba469a4afa2b0b8b677823519135568f408f55",
+  "prompts": {
+    "abac482136853911": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "157c77d2-446e-4eb8-ae9c-cdbb35764336",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "odrsouza_meli",
+      "messages": [],
+      "total_additions": 608,
+      "total_deletions": 0,
+      "accepted_lines": 608,
+      "overriden_lines": 0
+    }
+  }
+}
