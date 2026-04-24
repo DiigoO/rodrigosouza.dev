@@ -1,0 +1,63 @@
+src/content/case-studies/es/aws-pci-migration.md
+  abac482136853911 1-50
+src/content/case-studies/pt/aws-pci-migration.md
+  abac482136853911 1-49
+src/content/case-studies/en/aws-pci-migration.md
+  abac482136853911 1-50
+src/pages/es/index.astro
+  abac482136853911 1-49
+src/pages/es/about.astro
+  abac482136853911 1-118
+src/pages/index.astro
+  abac482136853911 2-3,6,8-19
+src/pages/es/case-studies/[slug].astro
+  abac482136853911 1-81
+src/pages/pt/case-studies/[slug].astro
+  abac482136853911 1-81
+src/pages/en/about.astro
+  abac482136853911 1-118
+src/pages/404.astro
+  abac482136853911 1-34
+src/pages/en/index.astro
+  abac482136853911 1-49
+src/pages/es/experience.astro
+  abac482136853911 1-29
+src/content.config.ts
+  abac482136853911 1-21
+src/pages/en/case-studies/index.astro
+  abac482136853911 1-42
+src/pages/pt/index.astro
+  abac482136853911 1-49
+src/pages/en/case-studies/[slug].astro
+  abac482136853911 1-81
+src/pages/es/case-studies/index.astro
+  abac482136853911 1-42
+src/pages/pt/experience.astro
+  abac482136853911 1-29
+src/pages/pt/case-studies/index.astro
+  abac482136853911 1-42
+src/pages/en/experience.astro
+  abac482136853911 1-29
+src/pages/pt/about.astro
+  abac482136853911 1-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.3",
+  "base_commit_sha": "ead08159054183270827c7ce39be1e0aa6df1f62",
+  "prompts": {
+    "abac482136853911": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "157c77d2-446e-4eb8-ae9c-cdbb35764336",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "odrsouza_meli",
+      "messages": [],
+      "total_additions": 1219,
+      "total_deletions": 18,
+      "accepted_lines": 1181,
+      "overriden_lines": 0
+    }
+  }
+}
