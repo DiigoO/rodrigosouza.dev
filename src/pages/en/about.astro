@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getT } from '../../i18n/t';
+
+const locale = 'en' as const;
+const t = getT(locale);
+
+const topSkills = ['Node.js', 'Vue.js', 'PIX'];
+const languages = [
+  { name: 'Português', level: 'Native' },
+  { name: 'English', level: 'Full Professional' },
+  { name: 'Español', level: 'Elementary' },
+];
+const certifications = [
+  'DevOps Essentials Professional Certificate (DEPC)',
+  'AWS CloudFormation Master Class',
+  'Blockchain Advanced',
+  'PCIP Certification v3.2 (Payment Card Industry Professional)',
+];
+const education = [
+  { school: 'FIAP', degree: 'MBA — Development of Java Applications (SOA & IoT)', years: '2017 — 2018' },
+  { school: 'Uninove', degree: "Bachelor's in Computer Science", years: '2012 — 2016' },
+];
+---
+
+<Base locale={locale} pathWithinLocale="/about/" title={t('about.heading')}>
+  <h1 class="page-heading">{t('about.heading')}</h1>
+  <p class="bio">{t('about.bio')}</p>
+
+  <section>
+    <h2>{t('about.skillsHeading')}</h2>
+    <ul class="pills">
+      {topSkills.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{t('about.languagesHeading')}</h2>
+    <ul class="kv">
+      {languages.map((l) => <li><span class="k">{l.name}</span><span class="v">{l.level}</span></li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{t('about.certificationsHeading')}</h2>
+    <ul class="list">
+      {certifications.map((c) => <li>{c}</li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{t('about.educationHeading')}</h2>
+    <ul class="list">
+      {education.map((e) => (
+        <li>
+          <strong>{e.school}</strong> — {e.degree} <span class="muted">({e.years})</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .page-heading {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .page-heading::before { content: "# "; color: var(--muted); }
+
+  .bio {
+    color: #bbb;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+    max-width: 62ch;
+  }
+
+  section { margin-top: 40px; }
+  section h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  section h2::before { content: "# "; color: var(--muted); }
+
+  .pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills li {
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--fg);
+  }
+  .kv { list-style: none; }
+  .kv li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .kv .k { color: var(--fg); }
+  .kv .v { color: var(--muted); }
+  .list { list-style: none; }
+  .list li {
+    font-size: 13px;
+    padding: 6px 0;
+    color: #ccc;
+  }
+  .list .muted { color: var(--muted); }
+</style>

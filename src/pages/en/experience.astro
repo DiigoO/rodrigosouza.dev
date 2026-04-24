@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import ExperienceItem from '../../components/ExperienceItem.astro';
+import { experience } from '../../data/experience';
+import { getT } from '../../i18n/t';
+
+const locale = 'en' as const;
+const t = getT(locale);
+---
+
+<Base locale={locale} pathWithinLocale="/experience/" title={t('sections.experience')}>
+  <h1 class="page-heading">{t('sections.experience')}</h1>
+  <div class="timeline">
+    {experience.map((entry) => <ExperienceItem locale={locale} entry={entry} />)}
+  </div>
+</Base>
+
+<style>
+  .page-heading {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .page-heading::before { content: "# "; color: var(--muted); }
+  .timeline { margin-top: 8px; }
+</style>

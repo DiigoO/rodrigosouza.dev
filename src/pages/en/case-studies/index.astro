@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CaseStudyCard from '../../../components/CaseStudyCard.astro';
+import { getCollection } from 'astro:content';
+import { getT } from '../../../i18n/t';
+
+const locale = 'en' as const;
+const t = getT(locale);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const all = await getCollection('case-studies', ({ id }) => id.startsWith(`${locale}/`));
+const sorted = all.sort((a, b) => {
+  if (b.data.year !== a.data.year) return b.data.year - a.data.year;
+  return (a.data.order ?? 999) - (b.data.order ?? 999);
+});
+---
+
+<Base locale={locale} pathWithinLocale="/case-studies/" title={t('sections.allCaseStudies')}>
+  <h1 class="page-heading">{t('sections.allCaseStudies')}</h1>
+  {sorted.map((entry) => {
+    const slug = entry.id.replace(`${locale}/`, '');
+    return (
+      <CaseStudyCard
+        locale={locale}
+        entry={entry}
+        href={`${base}/${locale}/case-studies/${slug}/`}
+      />
+    );
+  })}
+</Base>
+
+<style>
+  .page-heading {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .page-heading::before { content: "# "; color: var(--muted); }
+</style>

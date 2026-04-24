@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
+import { getCollection } from 'astro:content';
+import { getT } from '../../i18n/t';
+
+const locale = 'es' as const;
+const t = getT(locale);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const allCases = await getCollection('case-studies', ({ id }) => id.startsWith(`${locale}/`));
+const featured = allCases
+  .filter((c) => c.data.featured)
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+---
+
+<Base locale={locale} pathWithinLocale="/">
+  <Hero locale={locale} />
+
+  {featured.length > 0 && (
+    <section class="featured">
+      <h2>{t('sections.selectedCaseStudies')}</h2>
+      {featured.map((entry) => {
+        const slug = entry.id.replace(`${locale}/`, '');
+        return (
+          <CaseStudyCard
+            locale={locale}
+            entry={entry}
+            href={`${base}/${locale}/case-studies/${slug}/`}
+          />
+        );
+      })}
+    </section>
+  )}
+</Base>
+
+<style>
+  .featured { margin-top: 64px; }
+  .featured h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .featured h2::before { content: "# "; color: var(--muted); }
+</style>
