@@ -10,21 +10,11 @@
   margin-bottom: 12px;
   color: var(--fg);
 }
-.prose h2::before {
-  content: "## ";
-  color: var(--muted);
-}
-
 .prose h3 {
   font-size: 17px;
   margin-top: 28px;
   margin-bottom: 8px;
 }
-.prose h3::before {
-  content: "### ";
-  color: var(--muted);
-}
-
 .prose p { margin-bottom: 14px; }
 
 .prose ul, .prose ol {

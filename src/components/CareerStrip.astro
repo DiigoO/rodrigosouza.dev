@@ -1,0 +1,71 @@
+---
+import { experience } from '../data/experience';
+import { getT } from '../i18n/t';
+import type { Locale } from '../types';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getT(locale);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="career" aria-labelledby="career-title">
+  <div class="section-head">
+    <h2 id="career-title"><span aria-hidden="true">$</span> {t('home.careerTitle')}</h2>
+    <a href={`${base}/${locale}/experience/`}>{t('home.fullCareer')} <span aria-hidden="true">↗</span></a>
+  </div>
+  <ol role="list">
+    {experience.map((item) => (
+      <li>
+        <span class="period">{item.dates}</span>
+        <strong>{item.company}</strong>
+        <span>{t(item.roleKey)}</span>
+        <span>{t(item.descKey)}</span>
+      </li>
+    ))}
+  </ol>
+  <a class="consulting" href={`${base}/${locale}/experience/#consulting`}>TECH I&amp;C / WBrain · {t('consulting.heading')} <span aria-hidden="true">↗</span></a>
+</section>
+
+<style>
+  .career { border-top: 1px solid var(--border); padding: 28px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  h2 { color: var(--accent); font-size: 14px; font-weight: 600; }
+  h2 span { color: var(--muted); }
+  .section-head a { font-size: 13px; }
+  ol { position: relative; list-style: none; border-left: 1px solid var(--border); margin-left: 4px; }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 76px 105px minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 8px 0 8px 16px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    left: -4px;
+    top: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .consulting { display: inline-block; margin-top: 18px; font-size: 13px; }
+  li:hover { background: var(--card-bg); color: var(--fg); }
+  li:hover::before { background: var(--accent-green); }
+  @media (prefers-reduced-motion: no-preference) {
+    li { transition: background-color 150ms, color 150ms; }
+    li::before { transition: background-color 150ms; }
+  }
+  .period { font: 11px var(--font-mono); color: var(--accent); }
+  strong { color: var(--fg); font-weight: 600; }
+  @media (max-width: 620px) {
+    li { grid-template-columns: 1fr; gap: 3px; padding-block: 10px; }
+  }
+</style>

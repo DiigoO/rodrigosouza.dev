@@ -16,18 +16,22 @@ const tags = ['Java', 'Spring Boot', 'AWS', 'PIX', 'Microservices', 'PCI DSS', '
 <section class="hero">
   <Typewriter />
   <h1>Rodrigo Souza</h1>
-  <p class="title">{t('hero.title')} &nbsp;·&nbsp; {t('hero.subtitle')}</p>
+  <p class="title">{t('hero.title')} &nbsp;·&nbsp; Java · Spring Boot · AWS</p>
   <p class="bio">{t('hero.bio1')}</p>
-  <p class="bio">{t('hero.bio2')}</p>
 
   <div class="tags">
     {tags.map((tag) => <span class="tag">{tag}</span>)}
   </div>
 
-  <ContactButton email="rodrigo_p_souza@hotmail.com" label={t('hero.contactCta')} />
+  <div class="actions">
+    <ContactButton email="rodrigo_p_souza@hotmail.com" label={t('hero.contactCta')} />
+    <a href="#cases">{t('hero.casesCta')} <span aria-hidden="true">↓</span></a>
+  </div>
 </section>
 
 <style>
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .actions a { font-size: 13px; }
   .hero h1 {
     font-size: 38px;
     font-weight: 700;

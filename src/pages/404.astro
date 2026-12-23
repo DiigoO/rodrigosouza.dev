@@ -5,7 +5,7 @@ const locale = 'en' as const;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Base locale={locale} pathWithinLocale="/404/" title="404 — Not Found">
+<Base locale={locale} pathWithinLocale="/" noindex title="404 — Not Found">
   <div class="notfound">
     <div class="code"><span class="muted">$</span> cat /dev/null</div>
     <h1>404</h1>

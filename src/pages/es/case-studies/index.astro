@@ -10,7 +10,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const all = await getCollection('case-studies', ({ id }) => id.startsWith(`${locale}/`));
 const sorted = all.sort((a, b) => {
-  if (b.data.year !== a.data.year) return b.data.year - a.data.year;
   return (a.data.order ?? 999) - (b.data.order ?? 999);
 });
 ---
@@ -35,8 +34,7 @@ const sorted = all.sort((a, b) => {
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--accent);
-    margin-bottom: 24px;
+    margin: 40px 0 24px;
     font-weight: 500;
   }
-  .page-heading::before { content: "# "; color: var(--muted); }
 </style>

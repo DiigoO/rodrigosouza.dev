@@ -1,28 +1,10 @@
----
-import { getT } from '../i18n/t';
-import type { Locale } from '../types';
-
-interface Props {
-  locale: Locale;
-}
-const { locale } = Astro.props;
-const t = getT(locale);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
-const resumeFile =
-  locale === 'en' ? 'resume.en.pdf'
-  : locale === 'pt' ? 'curriculo.pt.pdf'
-  : 'curriculum.es.pdf';
----
-
-<footer>
+<footer id="contact">
   <div>
     <a href="mailto:rodrigo_p_souza@hotmail.com">rodrigo_p_souza@hotmail.com</a>
   </div>
   <div class="links">
-    <a href="https://www.linkedin.com/in/rodrigosouzati" target="_blank" rel="noopener">linkedin</a>
-    <a href="https://github.com/DiigoO" target="_blank" rel="noopener">github</a>
-    <a href={`${base}/${resumeFile}`} target="_blank">{t('footer.resume')}</a>
+    <a href="https://www.linkedin.com/in/rodrigosouzati" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/DiigoO" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
 

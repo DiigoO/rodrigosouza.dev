@@ -17,7 +17,7 @@ const readLabel =
 
 <a href={href} class="case">
   <div class="label-row">
-    <span>{year} · {company}</span>
+    <span>{year ? `${year} · ${company}` : company}</span>
     <span>{readLabel}</span>
   </div>
   <h3>{title}</h3>

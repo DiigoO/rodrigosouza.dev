@@ -9,11 +9,12 @@ interface Props {
   locale: Locale;
   title?: string;
   description?: string;
+  noindex?: boolean;
   /** The canonical path for this page WITHIN the locale (e.g., "/about/") */
   pathWithinLocale: string;
 }
 
-const { locale, title, description, pathWithinLocale } = Astro.props;
+const { locale, title, description, pathWithinLocale, noindex = false } = Astro.props;
 const t = getT(locale);
 
 const siteName = t('meta.siteName');
@@ -33,14 +34,15 @@ const currentPath = `${base}/${locale}${pathWithinLocale}`;
   <meta name="description" content={meta} />
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 
-  {LOCALES.map((loc) => (
+  {noindex && <meta name="robots" content="noindex" />}
+  {!noindex && LOCALES.map((loc) => (
     <link
       rel="alternate"
       hreflang={loc}
       href={`${base}/${loc}${pathWithinLocale}`}
     />
   ))}
-  <link rel="alternate" hreflang="x-default" href={`${base}/en${pathWithinLocale}`} />
+  {!noindex && <link rel="alternate" hreflang="x-default" href={`${base}/en${pathWithinLocale}`} />}
 </head>
 <body>
   <div class="container">
@@ -48,7 +50,7 @@ const currentPath = `${base}/${locale}${pathWithinLocale}`;
     <main>
       <slot />
     </main>
-    <Footer locale={locale} />
+    <Footer />
   </div>
 </body>
 </html>

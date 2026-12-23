@@ -4,19 +4,9 @@ import { getT } from '../../i18n/t';
 
 const locale = 'en' as const;
 const t = getT(locale);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-const topSkills = ['Java', 'Spring Boot', 'AWS', 'Microservices', 'PCI DSS'];
-const languages = [
-  { name: 'Português', level: 'Native' },
-  { name: 'English', level: 'Full Professional' },
-  { name: 'Español', level: 'Elementary' },
-];
-const certifications = [
-  'DevOps Essentials Professional Certificate (DEPC)',
-  'AWS CloudFormation Master Class',
-  'Blockchain Advanced',
-  'PCIP Certification v3.2 (Payment Card Industry Professional)',
-];
+const topSkills = ['Java', 'Spring Boot', 'AWS', 'Distributed systems', 'Payments'];
 const education = [
   { school: 'FIAP', degree: 'MBA — Development of Java Applications (SOA & IoT)', years: '2017 — 2018' },
   { school: 'Uninove', degree: "Bachelor's in Computer Science", years: '2012 — 2016' },
@@ -25,26 +15,20 @@ const education = [
 
 <Base locale={locale} pathWithinLocale="/about/" title={t('about.heading')}>
   <h1 class="page-heading">{t('about.heading')}</h1>
-  <p class="bio">{t('about.bio')}</p>
+  <p class="lead">{t('about.lead')}</p>
+  <div class="bio">
+    <p>{t('about.bio')}</p>
+    <p>{t('about.work')}</p>
+  </div>
+  <div class="actions">
+    <a href={`${base}/${locale}/case-studies/`}>{t('hero.casesCta')} →</a>
+    <a href={`${base}/${locale}/experience/#consulting`}>{t('consulting.heading')} →</a>
+  </div>
 
   <section>
     <h2>{t('about.skillsHeading')}</h2>
     <ul class="pills">
       {topSkills.map((s) => <li>{s}</li>)}
-    </ul>
-  </section>
-
-  <section>
-    <h2>{t('about.languagesHeading')}</h2>
-    <ul class="kv">
-      {languages.map((l) => <li><span class="k">{l.name}</span><span class="v">{l.level}</span></li>)}
-    </ul>
-  </section>
-
-  <section>
-    <h2>{t('about.certificationsHeading')}</h2>
-    <ul class="list">
-      {certifications.map((c) => <li>{c}</li>)}
     </ul>
   </section>
 
@@ -66,16 +50,18 @@ const education = [
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--accent);
-    margin-bottom: 20px;
+    margin: 36px 0 20px;
     font-weight: 500;
   }
-  .page-heading::before { content: "# "; color: var(--muted); }
 
+  .lead { font-size: clamp(20px, 4vw, 28px); line-height: 1.35; max-width: 36ch; margin-bottom: 20px; }
+  .bio p + p { margin-top: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
   .bio {
     color: #bbb;
     font-size: 15px;
     line-height: 1.75;
-    margin-bottom: 40px;
+    margin-bottom: 16px;
     max-width: 62ch;
   }
 
@@ -88,7 +74,6 @@ const education = [
     margin-bottom: 12px;
     font-weight: 500;
   }
-  section h2::before { content: "# "; color: var(--muted); }
 
   .pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .pills li {
@@ -98,16 +83,6 @@ const education = [
     border-radius: 3px;
     color: var(--fg);
   }
-  .kv { list-style: none; }
-  .kv li {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
-  .kv .k { color: var(--fg); }
-  .kv .v { color: var(--muted); }
   .list { list-style: none; }
   .list li {
     font-size: 13px;

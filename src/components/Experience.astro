@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import ExperienceItem from './ExperienceItem.astro';
+import { experience } from '../data/experience';
+import { getT } from '../i18n/t';
+import type { Locale } from '../types';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getT(locale);
+---
+
+<Base locale={locale} pathWithinLocale="/experience/" title={t('sections.experience')}>
+  <h1>{t('sections.experience')}</h1>
+  <div>
+    {experience.map((entry) => <ExperienceItem locale={locale} entry={entry} />)}
+  </div>
+
+  <section id="consulting" aria-labelledby="consulting-title">
+    <h2 id="consulting-title">{t('consulting.heading')}</h2>
+    <div class="consulting-group">
+      <h3>TECH I&amp;C</h3>
+      <p class="muted">{t('consulting.role')}</p>
+      <p>{t('consulting.intro')}</p>
+      <ul>
+        <li><strong>Finnet</strong> <span class="muted">2021–2023</span><p>{t('consulting.finnet')}</p></li>
+        <li><strong>Seven Tech Group</strong> <span class="muted">2021–2022</span><p>{t('consulting.seven')}</p></li>
+      </ul>
+    </div>
+
+    <div class="consulting-group">
+      <h3>WBrain</h3>
+      <ul>
+        <li><strong>PagSeguro</strong> <span class="muted">· PagVendas</span><p>{t('consulting.pagSeguro')}</p></li>
+        <li><strong>Efí</strong> <span class="muted">· {t('consulting.efiTitle')}</span><p>{t('consulting.efi')}</p></li>
+        <li><strong>Assaí Atacadista</strong> <span class="muted">· {t('consulting.assaiTitle')}</span><p>{t('consulting.assai')}</p></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1, h2 { color: var(--accent); font-size: 14px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+  h1::before, h2::before { content: '# '; color: var(--muted); }
+  h3 { font-size: 16px; }
+  section { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 24px; scroll-margin-top: 16px; }
+  .consulting-group + .consulting-group { margin-top: 24px; }
+  p { font-size: 13px; margin-top: 4px; }
+  ul { list-style: none; margin: 16px 0 0 4px; border-left: 1px solid var(--border); padding-left: 16px; font-size: 13px; }
+  li + li { margin-top: 12px; }
+</style>

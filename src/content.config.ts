@@ -6,7 +6,7 @@ const caseStudies = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string().max(180),
-    year: z.number().int().min(2000).max(2100),
+    year: z.number().int().min(2000).max(2100).optional(),
     company: z.string(),
     role: z.string().optional(),
     stack: z.array(z.string()).min(1),

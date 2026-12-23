@@ -28,7 +28,7 @@ const { title, summary, year, company, role, stack } = entry.data;
 >
   <article>
     <div class="meta">
-      <span>{year} · {company}</span>
+      <span>{[year, company].filter(Boolean).join(' · ')}</span>
       {role && <span>· {role}</span>}
     </div>
     <h1>{title}</h1>
@@ -43,7 +43,7 @@ const { title, summary, year, company, role, stack } = entry.data;
 </Base>
 
 <style>
-  article { margin-top: 8px; }
+  article { margin-top: clamp(32px, 6vw, 64px); max-width: 72ch; }
   .meta {
     font-size: 11px;
     color: var(--muted);
@@ -55,12 +55,13 @@ const { title, summary, year, company, role, stack } = entry.data;
     flex-wrap: wrap;
   }
   h1 {
-    font-size: 28px;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.15;
     letter-spacing: -0.01em;
     margin-bottom: 10px;
   }
   .summary {
-    color: #bbb;
+    color: var(--muted);
     font-size: 15px;
     margin-bottom: 20px;
     line-height: 1.65;

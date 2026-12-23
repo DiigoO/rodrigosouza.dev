@@ -2,51 +2,60 @@
   "nav": {
     "home": "inicio",
     "experience": "experiencia",
-    "caseStudies": "case-studies",
+    "caseStudies": "Casos de estudio",
     "about": "sobre mí"
   },
   "hero": {
-    "title": "Ingeniero de Software Senior",
-    "subtitle": "Java · Spring Boot · AWS",
-    "bio1": "Más de 10 años construyendo sistemas de pago, modernizando legado y migrando infraestructura a la nube. Actualmente en MercadoPago. Trabajé en Finnet, Itaú, JáCotei y Buscapé.",
-    "bio2": "Foco en backend distribuido, performance y compliance (PCI DSS). Me gustan los problemas que involucran escala, confiabilidad y refactor de sistemas enterprise sin romper producción.",
-    "contactCta": "./contact.sh"
+    "skillsLabel": "Áreas",
+    "casesCta": "Ver casos de estudio",
+    "title": "Ingeniero backend sénior",
+    "bio1": "Tengo más de 10 años de experiencia en ingeniería de software. Trabajo con Java y Spring Boot en pagos, modernización de sistemas y confiabilidad en producción.",
+    "contactCta": "Contactar"
   },
   "sections": {
     "experience": "experiencia",
-    "selectedCaseStudies": "case-studies seleccionados",
-    "allCaseStudies": "todos los case-studies"
+    "selectedCaseStudies": "Casos de estudio seleccionados",
+    "allCaseStudies": "Casos de estudio"
+  },
+  "home": {
+    "careerTitle": "Trayectoria",
+    "fullCareer": "Ver experiencia"
   },
   "experience": {
     "mercadoPago": {
       "role": "Ingeniero de Software Senior",
-      "description": "Plataforma de desarrolladores. Backend Java/Spring, integraciones, observabilidad."
-    },
-    "techIC": {
-      "suffix": "— fundador",
-      "role": "Consultoría de arquitectura y desarrollo",
-      "description": "Clientes: Finnet, Seven Tech Group. Sistemas financieros escalables."
+      "description": "Automaticé la sincronización de carteras."
     },
     "finnet": {
-      "role": "Tech Lead → Senior Engineer",
-      "description": "Hubpay, Portal de Boletos, PIX. Migración on-prem → AWS. Gap analysis PCI DSS."
+      "role": "Ingeniero Java → Tech Lead",
+      "description": "Migré una pasarela de pagos a AWS."
     },
     "itau": {
-      "role": "System Engineer / Development Analyst",
-      "description": "Motor de riesgo (seguridad). Monoproducto (tarjeta de crédito web)."
+      "role": "Analista → Ingeniero de Sistemas",
+      "description": "Trabajé en un motor de riesgo."
     },
-    "jaCoteiBuscape": {
-      "role": "Java Developer · Perl Developer · Intern",
-      "description": "Crawlers en Java y Perl. Microservicios con Spring Cloud (Eureka, Hystrix, Zuul)."
+    "singulare": {
+      "role": "Tech Lead",
+      "description": "Lideré la migración de un portal de registro."
+    },
+    "jaCotei": {
+      "role": "Desarrollador Perl → Java",
+      "description": "Reescribí rastreadores web en Java."
+    },
+    "buscape": {
+      "role": "Pasante de Desarrollo",
+      "description": "Desarrollé rastreadores de precios en Perl."
     }
   },
   "about": {
     "heading": "sobre mí",
-    "bio": "Soy Ingeniero de Software Senior con más de 10 años de experiencia en desarrollo backend, sistemas Java enterprise y arquitecturas cloud. Mi experiencia incluye diseño, modernización y mantenimiento de sistemas a gran escala, con foco en performance, seguridad y escalabilidad.",
+    "bio": "Soy ingeniero backend con más de diez años de experiencia en software. Trabajo principalmente con Java y Spring Boot, con experiencia en pagos, sistemas distribuidos y modernización de aplicaciones.",
     "skillsHeading": "top skills",
     "languagesHeading": "idiomas",
     "certificationsHeading": "certificaciones",
-    "educationHeading": "formación"
+    "educationHeading": "formación",
+    "lead": "Construyo y mejoro sistemas que deben funcionar de forma confiable en producción.",
+    "work": "En Finnet fui Tech Lead y lideré la migración de una pasarela de pagos a AWS. En Mercado Pago diseñé e implementé una sincronización de carteras e investigué problemas de confiabilidad en producción. También fundé TECH I&C, donde trabajé en consultoría de arquitectura y desarrollo."
   },
   "footer": {
     "resume": "curriculum.pdf"
@@ -54,5 +63,17 @@
   "meta": {
     "siteName": "Rodrigo Souza",
     "siteDescription": "Ingeniero de Software Senior — Java, Spring Boot, AWS. Más de 10 años en sistemas de pago y backend distribuido."
+  },
+  "consulting": {
+    "heading": "Empresa y consultoría",
+    "role": "Fundador · Ingeniería y arquitectura de software",
+    "intro": "Fundé TECH I&C en 2021. Trabajé en consultoría de desarrollo y arquitectura con Java y AWS.",
+    "finnet": "Presté consultoría en arquitectura y desarrollo de sistemas financieros, con foco en la integración de microservicios.",
+    "seven": "Construí desde cero una integración de Pix para una plataforma bancaria y trabajé en el rendimiento del software y el despliegue en la nube.",
+    "pagSeguro": "Implementé el flujo de pedidos de PagVendas, un producto de automatización comercial para tiendas. PagVendas gestionaba sus propios pedidos e integré los pagos con tarjeta de crédito y Pix con la plataforma de pagos de PagSeguro.",
+    "efi": "Trabajé en el desarrollo de Pix indirecto en Node.js, tomando como base la implementación existente de Pix directo. Entregamos el trabajo y completamos el proyecto.",
+    "assai": "Participé en el diseño del buscador semántico de imágenes y en las discusiones técnicas. Implementé partes del backend de búsqueda y procesamiento con OpenAI y OpenSearch, y trabajé con registros y métricas en AWS Lambda y auditoría en Amazon RDS. En el trabajo de infraestructura, liderado por otra especialista, escribí y apliqué configuraciones de Terraform para aprovisionar recursos en AWS junto con el equipo.",
+    "efiTitle": "Pix indirecto",
+    "assaiTitle": "Búsqueda semántica de imágenes"
   }
 }

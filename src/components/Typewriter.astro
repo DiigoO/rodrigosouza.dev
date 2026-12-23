@@ -4,6 +4,7 @@ import { heroSnippets } from '../data/hero-snippets';
 
 <div
   class="typewriter-line"
+  aria-hidden="true"
   data-snippets={JSON.stringify(heroSnippets)}
 >
   <span class="dollar">$ </span><span id="typewriter"></span><span class="cursor"></span>
@@ -47,7 +48,11 @@ import { heroSnippets } from '../data/hero-snippets';
       }
     }
 
-    tick();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      target.innerHTML = renderUpTo(lines[0], flatten(lines[0]).length);
+    } else {
+      tick();
+    }
   }
 </script>
 
@@ -57,8 +62,7 @@ import { heroSnippets } from '../data/hero-snippets';
     font-size: 14px;
     margin-bottom: 20px;
     min-height: 1.4em;
-    white-space: nowrap;
-    overflow: hidden;
+    overflow-wrap: anywhere;
   }
   .typewriter-line .dollar { color: var(--muted); }
   .typewriter-line :global(#typewriter .kw) { color: var(--keyword); }
@@ -72,5 +76,6 @@ import { heroSnippets } from '../data/hero-snippets';
     color: var(--accent);
     animation: blink 1s steps(2) infinite;
   }
+  @media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }
   @keyframes blink { to { opacity: 0; } }
 </style>

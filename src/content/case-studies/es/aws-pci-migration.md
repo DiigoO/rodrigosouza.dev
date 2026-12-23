@@ -1,50 +1,26 @@
 ---
-title: Migrando el Payment Gateway a AWS manteniendo PCI DSS
-summary: De on-premise a ECS con cero incidentes en producción y mejor observabilidad, manteniendo PCI DSS en cada punto de custodia.
-year: 2020
+title: Migración de un gateway de pagos a AWS
+summary: Migré un gateway de pagos on-premises a AWS y participé en la preparación del proyecto para PCI DSS.
 company: Finnet
-role: Java Developer Analytics
-stack: [Java, Spring Boot, AWS KMS, ECS, Datadog, GitLab CI]
-readingMinutes: 8
+role: Ingeniero Java y Tech Lead
+stack: [Java, AWS, ECS, CI/CD, Datadog]
+readingMinutes: 3
 featured: true
 order: 1
 ---
 
-## El problema
+## Problema
 
-Un payment gateway en Java/Spring Boot corriendo on-premise tenía que
-pasar a AWS. Restricciones: PCI DSS tenía que mantenerse durante toda
-la transición, no había APM, los deploys eran manuales, y el servicio
-procesaba datos de tarjeta cada segundo — no podíamos permitirnos
-una caída.
+El gateway de pagos funcionaba on-premises y debía migrarse a AWS. Como procesaba pagos, el cambio también exigía atención a los requisitos de seguridad y PCI DSS.
 
-## Abordaje
+## Mi contribución
 
-- El primer paso fue un gap analysis contra los requisitos de PCI DSS,
-  mapeando cada punto donde datos de tarjeta eran almacenados,
-  transmitidos o transformados.
-- Refactor del servicio de encriptación para usar AWS KMS como storage
-  de clave y metadatos de algoritmo, reemplazando un script propio de
-  rotación de claves difícil de auditar.
-- Datadog APM entró primero, para obtener tracing distribuido antes de
-  tocar cualquier otro sistema — no migrás lo que no podés observar.
-- Migración de las workloads a ECS detrás de ALB, manteniendo SonarQube
-  en el pipeline GitLab para mantener los requisitos PCI validados en CI.
+Fui responsable de la migración del gateway. Trabajé con el equipo para estructurar el proyecto y prepararlo para PCI DSS. El trabajo incluyó contenerización y servicios de AWS, además de iniciativas de CI/CD, observabilidad y análisis de brechas de compliance.
 
-## Trade-offs
+## Decisiones y trade-offs
 
-- ECS en vez de EKS porque el equipo era chico y queríamos evitar la
-  superficie operativa de Kubernetes.
-- La base de datos quedó on-prem inicialmente — migrar la capa de datos
-  fue un proyecto aparte y posterior, con su propia auditoría.
-- Aceptamos un deploy más lento mientras ajustábamos las reglas de
-  SonarQube; valió la pena, atrapó problemas reales antes de producción.
+La migración debía avanzar junto con el trabajo de seguridad y auditoría. Por eso era importante considerar los requisitos de PCI DSS a lo largo de la migración.
 
-## Lo que aprendí
+## Resultado y aprendizaje
 
-- Compliance es una restricción de diseño, no un checklist. Modelar los
-  límites de PCI en la arquitectura desde el inicio abarató las auditorías.
-- Observabilidad antes de la migración se paga sola. Cada incógnita
-  antes del cutover se transforma en riesgo durante el cutover.
-- Pasos chicos y aburridos ganan al big bang. Movimos un endpoint por
-  vez y validamos métricas antes del próximo.
+Completamos el trabajo de migración y avanzamos en la preparación del proyecto para PCI DSS. Aprendí a tratar los requisitos de seguridad como parte del diseño y la entrega de una migración.
